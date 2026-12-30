@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FileTools — Compress Image to KB</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="bar">
+    <img src="icons/icon48.png" alt="" width="22" height="22">
+    <div>
+      <h1>Compress Image to KB</h1>
+      <p class="sub">Files never leave your device</p>
+    </div>
+  </header>
+
+  <div id="dz" class="dz" tabindex="0" role="button"
+       aria-label="Drop an image here or click to choose a file">
+    <p class="dz-big">Drop an image here</p>
+    <p class="dz-small">or click to choose a file (JPG, PNG, WebP)</p>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+  <p id="fname" class="fname hidden"></p>
+
+  <div class="row-label">Target size</div>
+  <div class="presets" id="presets">
+    <button type="button" class="preset" data-kb="50">50 KB</button>
+    <button type="button" class="preset active" data-kb="100">100 KB</button>
+    <button type="button" class="preset" data-kb="200">200 KB</button>
+    <button type="button" class="preset" data-kb="500">500 KB</button>
+  </div>
+  <div class="custom-row">
+    <label for="custom-kb">Custom</label>
+    <input type="number" id="custom-kb" min="1" max="10240" placeholder="e.g. 150">
+    <span>KB</span>
+  </div>
+
+  <p id="status" class="status" role="status"></p>
+
+  <div id="result" class="result hidden">
+    <img id="preview" alt="Compressed image preview">
+    <div class="stats">
+      <div><span>Before</span><strong id="stat-before">–</strong></div>
+      <div><span>After</span><strong id="stat-after">–</strong></div>
+      <div><span>Saved</span><strong id="stat-saved">–</strong></div>
+      <div><span>Size</span><strong id="stat-dims">–</strong></div>
+    </div>
+    <button type="button" id="download" class="download">Download compressed image</button>
+  </div>
+
+  <footer class="foot">
+    <a href="https://filetools.duckdns.org/compress-image-to-kb/" target="_blank" rel="noopener">Open the full tool</a>
+    <span>·</span>
+    <a href="https://filetools.duckdns.org/" target="_blank" rel="noopener">More free tools</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
